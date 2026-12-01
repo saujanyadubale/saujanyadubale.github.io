@@ -1,3 +1,7 @@
+## December 2026 presentation repair
+
+The six chapters now embed the original portfolio sections with isolated original layouts and working media/workflow controls. The homepage has one continuous sky explorer, no separate pattern designer, and a globe-only satellite view with a local NASA Earth surface map. Public entry point: `index.html`.
+
 # Saujanya Dubale — A Universe of Curiosity
 
 An interactive portfolio built around a tactile universe, scientific work, and interdisciplinary curiosity.
