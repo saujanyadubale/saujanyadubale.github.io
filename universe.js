@@ -43,11 +43,11 @@ window.addEventListener('hashchange',route);
 // Position follows the actual pointer; only heading is damped. No input delay.
 const cursor=$('#flight-pointer');
 // Native dialogs live above every ordinary stacking context. Keep the pointer in that layer.
-function placeCursor(){const open=dialogs.find(d=>d.open);(open||document.body).append(cursor);}
+function placeCursor(){const open=dialogs.find(d=>d.open&&d!==skyDialog);(open||document.body).append(cursor);}
 for(const dialog of dialogs){new MutationObserver(placeCursor).observe(dialog,{attributes:true,attributeFilter:['open']});dialog.addEventListener('close',placeCursor);}
 let flight=storage.get('sd-flight-cursor')!=='off'&&!reduce.matches,angle=-.2,lastPointer=null,hasPointer=false;const cursorButton=$('#cursor-toggle');
 function syncFlight(){const enabled=flight&&fine.matches&&innerWidth>760&&!reduce.matches;document.body.classList.toggle('flight-cursor',enabled);cursorButton.setAttribute('aria-pressed',String(enabled));if(!enabled)cursor.classList.remove('is-visible');}
-createExhaust({cursor,dialogs,isEnabled:()=>document.body.classList.contains('flight-cursor'),getAngle:()=>angle});
+createExhaust({cursor,dialogs:dialogs.filter(d=>d!==skyDialog),isEnabled:()=>document.body.classList.contains('flight-cursor'),getAngle:()=>angle});
 syncFlight();cursorButton.addEventListener('click',()=>{flight=!flight;storage.set('sd-flight-cursor',flight?'on':'off');syncFlight();});fine.addEventListener('change',syncFlight);window.addEventListener('resize',syncFlight);reduce.addEventListener('change',syncFlight);
 document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!flight||!fine.matches)return;const now=performance.now();if(lastPointer){const dx=e.clientX-lastPointer.x,dy=e.clientY-lastPointer.y;if(Math.hypot(dx,dy)>1.5){let target=Math.atan2(dy,dx)+Math.PI/4;let delta=((target-angle+Math.PI*3)%(Math.PI*2))-Math.PI;angle+=delta*.22;}}lastPointer={x:e.clientX,y:e.clientY,at:now};cursor.style.transform=`translate3d(${e.clientX-15}px,${e.clientY-15}px,0) rotate(${angle}rad)`;cursor.classList.add('is-visible');hasPointer=true;cursor.classList.toggle('over-link',!!e.target.closest('button,a,input,select'));},{passive:true});
 document.addEventListener('pointerout',e=>{if(!e.relatedTarget)cursor.classList.remove('is-visible');});document.addEventListener('keydown',()=>cursor.classList.remove('is-visible'));
