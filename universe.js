@@ -1,6 +1,6 @@
 import {createSky} from './sky.js';
 import {setupObserving} from './observing.js';
-import {setupWeather} from './weather.js';
+import {setupWeather} from './weather.js?v=20261201-erlangen';
 import {createExhaust,setupChapterMedia} from './interactions.js';
 import './chapter-native.js';
 import {chapters,order} from './chapters.js';
