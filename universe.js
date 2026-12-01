@@ -1,3 +1,4 @@
+import {setupSceneViewport} from './scene-viewport.mjs';
 import {createSky} from './sky.js';
 import {setupObserving} from './observing.js';
 import {setupWeather} from './weather.js?v=20261201-erlangen';
@@ -7,6 +8,7 @@ import {chapters,order} from './chapters.js';
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer: fine)');
 const storage={get(k){try{return localStorage.getItem(k);}catch{return null;}},set(k,v){try{localStorage.setItem(k,v);}catch{}}};
+setupSceneViewport(document.querySelector('#universe'),document.querySelector('#universe-stage'));
 let world=null,current=null,returnFocus=null,paused=reduce.matches,pendingTurn=null,turnBusy=false,qeData=null,qePromise=null;
 const chapterDialog=$('#chapter-dialog'),indexDialog=$('#index-dialog'),contactDialog=$('#contact-dialog');
 const skyDialog=$('#sky-dialog'),orbitDialog=$('#orbit-dialog');const dialogs=[chapterDialog,indexDialog,contactDialog,skyDialog,orbitDialog];let sky=null,observing=null,orbitView=null;
@@ -53,10 +55,10 @@ document.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!flight|
 document.addEventListener('pointerout',e=>{if(!e.relatedTarget)cursor.classList.remove('is-visible');});document.addEventListener('keydown',()=>cursor.classList.remove('is-visible'));
 // The navigation is independent from WebGL, so chapters survive a renderer failure.
 (async()=>{
- const options={canvas:$('#world-canvas'),container:$('#universe'),onOpen:id=>id==='work'?openIndex():openChapter(id),onHover:()=>{},onDrag:active=>{cursor.classList.toggle('dragging',active);$('#cursor-state').textContent=active?'DRAG':'';}};
+ const options={canvas:$('#world-canvas'),container:$('#universe-stage'),onOpen:id=>id==='work'?openIndex():openChapter(id),onHover:()=>{},onDrag:active=>{cursor.classList.toggle('dragging',active);$('#cursor-state').textContent=active?'DRAG':'';}};
  // A deterministic rendered mode is available wherever GPU contexts are restricted.
  // Rendered model views keep the visual and interaction identical on GPU-restricted browsers.
- const {createCanvasWorld}=await import('./canvas-world.js');world=await createCanvasWorld(options);
+ const {createCanvasWorld}=await import('./canvas-world.js?v=20261201-responsive');world=await createCanvasWorld(options);
  world.setPaused(paused);if(current)world.setChapter(current);document.body.classList.add('scene-ready');
 })().catch(error=>{console.error('Universe asset loading:',error);document.body.dataset.renderState='fallback';document.body.classList.add('scene-ready');$('#world-fallback').hidden=false;$('#world-canvas').hidden=true;});
 
