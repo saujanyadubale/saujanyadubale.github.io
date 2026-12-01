@@ -1,0 +1,54 @@
+/* A mobile composition. Desktop keeps the interactive canvas. */
+.mobile-home{display:none}
+@media(max-width:760px),(hover:none) and (pointer:coarse) and (max-width:1024px){
+ .universe{--mh-text:#f3ecdf;--mh-secondary:#bac8dc;--mh-accent:#e8c99a;--mh-card:#12233bd9;--mh-border:#b2c5e22e;--mh-button:#e8d1b3;--mh-button-text:#152b43;display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:100svh;padding:0 20px 28px;overflow:hidden}
+ body:is([data-sky-phase=day],[data-sky-phase=sunrise],[data-sky-phase=sunset]) .universe{--mh-text:#19334b;--mh-secondary:#37536c;--mh-accent:#624f7b;--mh-card:#f8f6efab;--mh-border:#36516c30;--mh-button:#1b3c58;--mh-button-text:#fff}
+ #world-canvas:not(.chapter-model canvas),.universe>.hero-copy,.universe>.world-footer,.universe>.world-navigation,#object-labels,.scene-loader,.side-note{display:none!important}
+ .universe>.topbar{position:relative;inset:auto;order:1;height:66px;min-height:66px;padding:0;gap:12px;width:100%;margin:0;flex-shrink:0}
+ .topbar .wordmark{font-size:12px;gap:5px;color:var(--mh-text)}
+ .topbar .wordmark>svg{width:21px;height:21px}
+ .top-tools{gap:4px}
+ .top-tools .icon-control{width:34px;height:38px;padding:8px;flex-shrink:0;border-color:var(--mh-border);color:var(--mh-text)!important}
+ .top-tools .icon-control>svg{width:18px;height:18px}
+ .universe>.weather-widget{position:relative;inset:auto;order:2;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:6px 0 0;padding:14px 0 16px;border-top:1px solid var(--mh-border);border-bottom:1px solid var(--mh-border);color:var(--mh-secondary)}
+ .weather-city{display:grid;grid-template-columns:1fr auto;gap:6px;min-width:0}
+ .weather-city>span{font-size:9px;letter-spacing:.06em}
+ .weather-city time{font-size:11px}
+ .weather-city small{font-size:11px;grid-column:1/-1;color:var(--mh-secondary)!important}
+ .weather-widget>a{display:none}
+ .mobile-home{position:relative;display:block;order:3;z-index:2;width:100%;max-width:600px;margin:0 auto;color:var(--mh-text);transition:opacity .45s,translate .45s}
+ .mh-hero{padding:35px 0 30px;text-align:left}
+ .mh-eyebrow{font-size:9px;font-weight:500;line-height:1.6;letter-spacing:.08em;color:var(--mh-secondary);margin:0 0 15px}
+ .mh-hero h1{font:500 clamp(39px,11.3vw,60px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-.06em;color:var(--mh-text);margin:0}
+ .mh-hero h1 em{font:italic 1.12em/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.035em;color:var(--mh-accent)}
+ .mh-intro{font-size:14px;line-height:1.85;color:var(--mh-secondary);margin:21px 0 0;max-width:39ch}
+ .mh-actions{display:flex;align-items:center;gap:13px;margin-top:24px;flex-wrap:wrap}
+ .mh-primary{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:46px;padding:12px 17px;border-radius:28px;background:var(--mh-button);color:var(--mh-button-text);font-size:13px;font-weight:500}
+ .mh-primary svg,.mh-resume svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5}
+ .mh-resume{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:9px 5px;color:var(--mh-text);font-size:13px}
+ .mh-resume span{font-size:9px;opacity:.65}
+ .mh-section-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+ .mh-section-title h2{font:400 27px/1.1 'Instrument Serif',Georgia,serif;letter-spacing:-.02em;color:var(--mh-text)}
+ .mh-section-title>span{font-size:8px;letter-spacing:.12em;color:var(--mh-secondary);white-space:nowrap}
+ .mh-chapters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .mh-chapter{position:relative;display:grid;grid-template-columns:1fr;align-content:start;min-width:0;min-height:126px;padding:17px 15px 16px;border:1px solid var(--mh-border);border-radius:14px;background:var(--mh-card);color:var(--mh-text);-webkit-tap-highlight-color:transparent;transition:background .2s,transform .2s}
+ .mh-chapter:active{transform:translateY(2px);background:#90aac52b}
+ .mh-icon{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;color:var(--mh-accent);margin-bottom:13px}
+ .mh-chapter h3{font:500 16px/1.2 'Space Grotesk',sans-serif;letter-spacing:-.025em;color:var(--mh-text);margin:0}
+ .mh-chapter>span{font-size:10px;line-height:1.6;color:var(--mh-secondary);margin-top:5px;max-width:100%}
+ .mh-arrow{position:absolute;top:17px;right:13px;width:14px;height:14px;fill:none;stroke:var(--mh-secondary);stroke-width:1.35;opacity:.65}
+ .mh-signoff{display:flex;align-items:center;gap:12px;padding:21px 0 0;margin-top:22px;border-top:1px solid var(--mh-border);color:var(--mh-text);min-height:67px}
+ .mh-signoff>img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 25%;flex-shrink:0}
+ .mh-signoff>span{display:flex;flex-direction:column;gap:5px;min-width:0}
+ .mh-signoff strong{font-size:12px;font-weight:500}
+ .mh-signoff>span>span{font-size:10px;color:var(--mh-secondary);line-height:1.6}
+ .mh-signoff>svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.4;margin-left:auto;flex-shrink:0}
+ #sky-preview-badge{position:relative;inset:auto;order:4;align-self:start;margin:15px 0 0;z-index:3;font-size:10px}
+ body.sky-exploring .universe{height:100svh;min-height:100svh;overflow:hidden}
+ body.sky-exploring .mobile-home{opacity:0;pointer-events:none;translate:0 12px;visibility:hidden;transition:opacity .45s,translate .45s,visibility 0s .45s}
+ .chapter-model #world-canvas{display:block!important}
+ .mobile-home a:focus-visible,.mobile-home button:focus-visible{outline:2px solid var(--mh-accent);outline-offset:4px}
+}
+@media(max-width:359px){.universe{padding-left:17px;padding-right:17px}.topbar .wordmark>svg{display:none}.top-tools{gap:3px}.mh-chapters{gap:10px}.mh-chapter{padding:16px 13px}.mh-hero{padding-top:30px}.mh-intro{font-size:13px}.mh-section-title h2{font-size:25px}}
+@media(min-width:520px) and (max-width:760px){.mh-chapters{grid-template-columns:repeat(3,minmax(0,1fr))}.mh-hero{max-width:490px}}
+@media(prefers-reduced-motion:reduce){.mobile-home,.mh-chapter{transition:none!important}}
