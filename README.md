@@ -26,7 +26,7 @@ The site is static and needs no build step.
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-Tests (Node 18+): `node --test tests/`
+Tests (Node 18+): `node --test tests/*.mjs`
 
 ## Data sources and licences
 
