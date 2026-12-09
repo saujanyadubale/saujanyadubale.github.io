@@ -58,7 +58,7 @@ document.addEventListener('pointerout',e=>{if(!e.relatedTarget)cursor.classList.
  const options={canvas:$('#world-canvas'),container:$('#universe-stage'),onOpen:id=>id==='work'?openIndex():openChapter(id),onHover:()=>{},onDrag:active=>{cursor.classList.toggle('dragging',active);$('#cursor-state').textContent=active?'DRAG':'';}};
  // A deterministic rendered mode is available wherever GPU contexts are restricted.
  // Rendered model views keep the visual and interaction identical on GPU-restricted browsers.
- const {createCanvasWorld}=await import('./canvas-world.js?v=20261201-intact');world=await createCanvasWorld(options);
+ const {createCanvasWorld}=await import('./canvas-world.js?v=20261209-wave');world=await createCanvasWorld(options);
  world.setPaused(paused);if(current)world.setChapter(current);document.body.classList.add('scene-ready');
 })().catch(error=>{console.error('Universe asset loading:',error);document.body.dataset.renderState='fallback';document.body.classList.add('scene-ready');$('#world-fallback').hidden=false;$('#world-canvas').hidden=true;});
 

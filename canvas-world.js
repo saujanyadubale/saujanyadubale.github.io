@@ -1,4 +1,4 @@
-import {drawWavingCharacter,greetingAngle,WAVE_DURATION} from './character-wave.mjs?v=20261201-intact';
+import {drawWavingCharacter,greetingAngle,WAVE_DURATION} from './character-wave.mjs?v=20261209-wave';
 import {labelPosition} from './scene-viewport.mjs';
 import {stepBody,collide,dragDistance,releaseVelocity} from './physics.mjs';
 const specs=[{id:'space',label:'Space',p:[.84,.28],mobile:[0.84,0.2],size:335,mobileSize:98,turn:0,angle:-.08},{id:'ideas',label:'Ideas',p:[.18,.23],mobile:[0.16,0.2],size:255,mobileSize:98,turn:0,angle:-.12},{id:'people',label:'Connections',p:[.65,.15],mobile:[0.5,0.2],size:205,mobileSize:92,turn:0,angle:0},{id:'light',label:'Light',p:[.12,.59],mobile:[0.15,0.68],size:270,mobileSize:108,turn:0,angle:-.1},{id:'motion',label:'Motion',p:[.86,.68],mobile:[0.85,0.68],size:290,mobileSize:108,turn:0,angle:.07},{id:'unknown',label:'Meet Saujanya',p:[.24,.72],mobile:[0.36,0.8],size:295,mobileSize:138,turn:0,angle:.13},{id:'rocket',chapter:'work',label:'Selected work',p:[.68,.76],mobile:[0.7,0.8],size:250,mobileSize:104,turn:0,angle:-.2}];
