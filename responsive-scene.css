@@ -1,0 +1,38 @@
+/* One composition for every desktop aspect ratio. Phones retain their own layout. */
+@media(min-width:761px){
+ .universe{min-height:640px;height:100svh}
+ .universe-stage{--scene-scale:1;position:absolute;left:50%;top:50%;width:min(100vw,145.62svh);aspect-ratio:1363/936;transform:translate(-50%,-50%);isolation:isolate}
+ .universe-stage>.topbar{height:calc(100px * var(--scene-scale));min-height:60px;padding:0 4.5%;gap:15px}
+ .universe-stage .wordmark{font-size:clamp(12px,calc(17px * var(--scene-scale)),20px);gap:clamp(6px,calc(12px * var(--scene-scale)),14px)}
+ .universe-stage .wordmark>svg{width:clamp(22px,calc(32px * var(--scene-scale)),36px);height:clamp(22px,calc(32px * var(--scene-scale)),36px)}
+ .universe-stage .topnav{gap:clamp(14px,calc(25px * var(--scene-scale)),30px);font-size:clamp(12px,calc(14px * var(--scene-scale)),16px)}
+ .universe-stage .top-tools{gap:clamp(5px,calc(10px * var(--scene-scale)),12px)}
+ .universe-stage .top-tools .icon-control{width:clamp(30px,calc(38px * var(--scene-scale)),42px);height:clamp(30px,calc(38px * var(--scene-scale)),42px)}
+ .universe-stage .resume-link{font-size:clamp(12px,calc(14px * var(--scene-scale)),16px);margin-left:8px;white-space:nowrap}
+ .universe-stage>.hero-copy{width:52.82%;top:43.5%;left:50%;transform:translate(-50%,-50%)}
+ .universe-stage .hero-copy h1{font-size:calc(91.32px * var(--scene-scale));line-height:1.04}
+ .universe-stage .hero-eyebrow{font-size:clamp(9px,calc(10px * var(--scene-scale)),12px);margin-bottom:calc(27px * var(--scene-scale));letter-spacing:.1em;gap:8px;line-height:1.5}
+ .universe-stage .hero-eyebrow .tiny-star svg{width:clamp(15px,calc(22px * var(--scene-scale)),26px);height:clamp(15px,calc(22px * var(--scene-scale)),26px)}
+ .universe-stage .hero-intro{font-size:clamp(13px,calc(14px * var(--scene-scale)),17px);line-height:1.8;margin-top:calc(27px * var(--scene-scale));padding:0}
+ .universe-stage .hero-cta{margin-top:calc(29px * var(--scene-scale));gap:calc(24px * var(--scene-scale));flex-wrap:wrap}
+ .universe-stage .primary-button{font-size:clamp(12px,calc(14px * var(--scene-scale)),16px);padding:calc(12px * var(--scene-scale)) calc(21px * var(--scene-scale));min-height:36px;gap:10px}
+ .universe-stage .quiet-button{font-size:clamp(12px,calc(14px * var(--scene-scale)),16px);padding:8px 0}
+ .universe-stage>.weather-widget{top:11.11%;right:4.5%;left:auto;width:max(220px,19.08%);gap:clamp(7px,calc(14px * var(--scene-scale)),16px)}
+ .universe-stage .weather-city{display:flex;flex-direction:column;gap:4px}
+ .universe-stage .weather-city>span{font-size:clamp(10px,calc(11px * var(--scene-scale)),13px)}
+ .universe-stage .weather-city time{font-size:clamp(12px,calc(13px * var(--scene-scale)),15px)}
+ .universe-stage .weather-city small{font-size:clamp(11px,calc(11px * var(--scene-scale)),13px)}
+ .universe-stage .weather-widget>a{font-size:9px}
+ .universe-stage>.world-footer{left:4.5%;right:4.5%;bottom:9.4%;gap:16px}
+ .universe-stage .interaction-hint{gap:10px}
+ .universe-stage .interaction-hint strong{font-size:clamp(11px,calc(12px * var(--scene-scale)),14px)}
+ .universe-stage .interaction-hint p>span{font-size:clamp(10px,calc(11px * var(--scene-scale)),13px)}
+ .universe-stage .world-tools{gap:18px}
+ .universe-stage .world-tools button{font-size:clamp(11px,calc(12px * var(--scene-scale)),14px)}
+ .universe-stage>.world-navigation{left:4.5%;right:4.5%;height:7.05%;min-height:42px;gap:clamp(16px,calc(40px * var(--scene-scale)),48px)}
+ .universe-stage .world-navigation a{font-size:clamp(12px,calc(13px * var(--scene-scale)),15px);gap:7px;white-space:nowrap}
+ .universe-stage .object-label{font-size:clamp(11px,calc(11px * var(--scene-scale)),13px);padding:4px 8px;letter-spacing:.025em}
+ .universe-stage>#sky-preview-badge{top:20.5%;right:4.5%;max-width:30%;font-size:11px}
+}
+@media(min-width:761px) and (max-width:950px){.universe-stage .topnav{display:none}.universe-stage .top-tools .resume-link{display:inline}.universe-stage .world-tools #open-map{display:none}}
+@media(max-width:760px),(hover:none) and (pointer:coarse) and (max-width:1024px){.universe{height:auto;min-height:100svh}.universe-stage{display:contents}}

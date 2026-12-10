@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d17"><title>SAT-V&V v1.0.3 — Live Research Laboratory</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#080d17;color:#f5f3ef;font:14px/1.45 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 22px;background:linear-gradient(100deg,#111c27,#132e32);border-bottom:1px solid #35515a}
+.brand{font-weight:700;letter-spacing:.03em}a{color:#b5ecdf}a:focus-visible,button:focus-visible{outline:2px solid #ccf4b5;outline-offset:3px}
+.bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.meta{color:#b5c4c7;font-size:12px}#live{border:0;width:100%;height:calc(100vh - 63px);min-height:550px;display:block;background:#07121e}
+#setup{max-width:720px;margin:12vh auto;padding:28px;border:1px solid #34505c;border-radius:12px;background:#10212f;display:none}
+#setup h1{font-size:27px;margin:0 0 10px}code{color:#b5ecdf;background:#0a1924;padding:3px 6px;border-radius:4px}
+@media(max-width:700px){header{padding:10px 12px}.meta{display:none}#live{height:calc(100vh - 68px)}}
+</style><script src="./app-config.js"></script></head><body>
+<header><div class="bar"><a class="brand" href="/">✳ SD. / RESEARCH PROJECTS</a><span class="meta">SAT-V&V · COMPLETE LIVE v1.0.3</span></div><div class="bar"><a href="/">← Portfolio</a><a id="full" href="#" target="_blank" rel="noopener noreferrer" hidden>Open full laboratory ↗</a></div></header>
+<section id="setup"><h1>Live laboratory is being connected</h1><p>This project runs the original complete SAT-V&V Python engine and frontend, not a prerecorded showcase.</p><p>To finish setup, deploy the backend and set <code>window.SATVV_LIVE_URL</code> in <code>satvv/app-config.js</code> to its HTTPS address.</p></section>
+<div id="startup" role="status" style="padding:12px 22px;color:#b5ecdf;background:#10212f;border-bottom:1px solid #35515a" hidden>Connecting to the free simulation server… If it has been idle, starting it may take about a minute.</div>
+<iframe id="live" title="SAT-V&V interactive spacecraft verification laboratory" loading="eager" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen" hidden></iframe>
+<script>
+(function(){let raw=window.SATVV_LIVE_URL||'';let url;try{url=new URL(raw)}catch{}if(!url||url.protocol!=='https:'||!url.hostname){document.getElementById('setup').style.display='block';return;}
+const href=url.origin+'/';document.getElementById('startup').hidden=false;document.getElementById('live').addEventListener('load',()=>document.getElementById('startup').hidden=true);document.getElementById('live').src=href;document.getElementById('live').hidden=false;const btn=document.getElementById('full');btn.href=href;btn.hidden=false;})();
+</script></body></html>
