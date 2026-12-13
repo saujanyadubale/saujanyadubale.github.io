@@ -4,7 +4,7 @@ import {setupObserving} from './observing.js';
 import {setupWeather} from './weather.js?v=20261201-erlangen';
 import {createExhaust,setupChapterMedia} from './interactions.js';
 import './chapter-native.js';
-import {chapters,order} from './chapters.js';
+import {chapters,order} from './chapters.js?v=20261213qp';
 const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer: fine)');
 const storage={get(k){try{return localStorage.getItem(k);}catch{return null;}},set(k,v){try{localStorage.setItem(k,v);}catch{}}};
